@@ -1,11 +1,10 @@
 import MDAnalysis as mda
 import numpy as np
 import pandas as pd
-from scipy.spatial import distance_matrix
-
-from md_manager.core import Traj, universe_to_top
+from scipy.spatial.distance import cdist
 
 from .angles import bend_angles, dihedral_angles
+from .core import Traj, universe_to_top
 
 
 def predict_secondary_structure(
@@ -86,7 +85,7 @@ def CUTABI_sheet_criterion(df: pd.DataFrame) -> pd.Series:
     for win in theta_gamma_validity.rolling(2):
         if win.Theta.all() & win.Gamma[0:1].all():
             angle_is_valid[win.index] = True
-    inter_atom_distance = distance_matrix(pos, pos)
+    inter_atom_distance = cdist(pos, pos)
 
     # Parallel sheet detection :
     test1 = inter_atom_distance[:-1, :-2] < contact_threshold  # K  -I   criterion
