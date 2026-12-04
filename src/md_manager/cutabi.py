@@ -54,7 +54,7 @@ def CUTABI_helix_criterion(df: pd.DataFrame) -> pd.Series:
     gamma_is_valid = (gamma > gamma_min) & (gamma < gamma_max)
 
     theta_gamma_validity = pd.DataFrame(
-        {"Theta": theta_is_valid, "Gamma": gamma_is_valid}
+        {"Theta": theta_is_valid, "Gamma": gamma_is_valid}, index=helix.index
     )
     for win in theta_gamma_validity.rolling(4):
         if win.Theta.all() & win.Gamma[1:-1].all():
@@ -80,7 +80,7 @@ def CUTABI_sheet_criterion(df: pd.DataFrame) -> pd.Series:
     gamma_is_valid = np.abs(gamma) > gamma_lim
 
     theta_gamma_validity = pd.DataFrame(
-        {"Theta": theta_is_valid, "Gamma": gamma_is_valid}
+        {"Theta": theta_is_valid, "Gamma": gamma_is_valid}, index=sheet.index
     )
     for win in theta_gamma_validity.rolling(2):
         if win.Theta.all() & win.Gamma[0:1].all():
